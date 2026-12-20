@@ -37,7 +37,7 @@ impl GithubClient {
         let auth_token = self.auth_token.lock().unwrap().clone();
 
         Request::get(url)
-            .with_header("Content-Type", consts::GITHUB_API_CONTENT_TYPE)
+            .with_header("Accept", consts::GITHUB_API_CONTENT_TYPE)
             .with_header(GITHUB_API_VERSION_NAME, GITHUB_API_VERSION_VALUE)
             .with_header_opt("Authorization", auth_token)
             .send()
